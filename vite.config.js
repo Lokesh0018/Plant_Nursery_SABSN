@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
-import { ROUTES, headBlock, locationShell, SHELL_STYLE, sitemapXml } from './seo/build-seo.js'
+import { ROUTES, headBlock, pageShell, SHELL_STYLE, sitemapXml } from './seo/build-seo.js'
 
 const BACKSLASH = String.fromCharCode(92)
 
@@ -48,8 +48,8 @@ function plantIndex() {
 
 // Static SEO for every page. index.html carries the home page's head between the <!-- seo:start/end --> markers
 // (title, description, canonical, Open Graph, Twitter, JSON-LD). After the build, each other route gets its own
-// dist/<route>/index.html with its own head, the location pages also get their key content as plain HTML inside
-// #root, and the build writes a real 404.html and sitemap.xml. All of it comes from src/data (see seo/build-seo.js).
+// dist/<route>/index.html with its own head, every page (home included) gets its key content as plain HTML inside
+// #root (React replaces it on start), and the build writes a real 404.html and sitemap.xml. All of it comes from src/data (see seo/build-seo.js).
 const SEO_BLOCK = /<!-- seo:start -->[\s\S]*?<!-- seo:end -->/
 // the home page's loading screen and hero preloads: stripped from every other page's copy (they only run on /)
 const HOME_ONLY = /\s*<!-- (boot-loader|hero-preload):start -->[\s\S]*?<!-- \1:end -->/g
@@ -68,16 +68,22 @@ function seoPages() {
       const indexFile = join(outDir, 'index.html')
       let html
       try { html = readFileSync(indexFile, 'utf8') } catch { return } // not a client build
+      // the page's static content inside #root, with the few lines of CSS it needs
+      const withShell = (page, route) => {
+        const shell = pageShell(route)
+        if (!shell) return page
+        if (!page.includes('<div id="root"></div>')) throw new Error(`seo-pages: no empty #root to fill for ${route.path}`)
+        return page.replace('</head>', `    ${SHELL_STYLE}
+  </head>`).replace('<div id="root"></div>', `<div id="root">${shell}</div>`)
+      }
       for (const route of ROUTES.slice(1)) {
-        let page = html.replace(SEO_BLOCK, seoBlock(route)).replace(HOME_ONLY, '')
-        if (route.location) {
-          page = page.replace('</head>', `    ${SHELL_STYLE}
-  </head>`).replace('<div id="root"></div>', `<div id="root">${locationShell(route)}</div>`)
-        }
+        const page = withShell(html.replace(SEO_BLOCK, seoBlock(route)).replace(HOME_ONLY, ''), route)
         const dir = join(outDir, route.path)
         mkdirSync(dir, { recursive: true })
         writeFileSync(join(dir, 'index.html'), page)
       }
+      // the home page last: the other pages above are copies of the untouched build output
+      writeFileSync(indexFile, withShell(html, ROUTES[0]))
       const notFound = { path: '/404/', title: 'Page not found | SABSN – Sri Ayyappa Bala Sai Nursery', description: 'This page could not be found. Browse the SABSN plant catalogue, our nursery locations or contact the nursery.' }
       writeFileSync(join(outDir, '404.html'), html.replace(SEO_BLOCK, seoBlock(notFound, { noindex: true })).replace(HOME_ONLY, ''))
       writeFileSync(join(outDir, 'sitemap.xml'), sitemapXml(new Date().toISOString().slice(0, 10)))

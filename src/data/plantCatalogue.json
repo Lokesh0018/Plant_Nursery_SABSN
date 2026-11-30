@@ -492,7 +492,7 @@
       {
         "id": "dismarkia-palm",
         "name": "Dismarkia Palm",
-        "botanical": "Bismarck palm Â· nursery name: Dismarkia",
+        "botanical": "Bismarck palm · nursery name: Dismarkia",
         "description": "Broad silver-toned fan leaves create a cool-coloured focal point among green foliage.",
         "feature": "Broad silver-blue fans",
         "placement": "Spacious garden focal points",
@@ -704,9 +704,9 @@
       "Hibiscus",
       "Ixora",
       "Temple Tree White",
-      "Zephyr Lily â€“ Pink",
-      "Zephyr Lily â€“ Yellow",
-      "Iris â€“ White",
+      "Zephyr Lily – Pink",
+      "Zephyr Lily – Yellow",
+      "Iris – White",
       "Caesalpinia",
       "Bauhinia",
       "Green Bottle Brush"
@@ -939,7 +939,7 @@
       },
       {
         "id": "flowering-plants-10",
-        "name": "Zephyr Lily â€“ Pink",
+        "name": "Zephyr Lily – Pink",
         "botanical": "Nursery selection",
         "description": "Narrow grass-like leaves and pink six-tepalled flowers.",
         "feature": "Flowering Plants",
@@ -964,7 +964,7 @@
       },
       {
         "id": "flowering-plants-11",
-        "name": "Zephyr Lily â€“ Yellow",
+        "name": "Zephyr Lily – Yellow",
         "botanical": "Nursery selection",
         "description": "Grass-like leaves and clear yellow six-tepalled flowers.",
         "feature": "Flowering Plants",
@@ -989,7 +989,7 @@
       },
       {
         "id": "flowering-plants-12",
-        "name": "Iris â€“ White",
+        "name": "Iris – White",
         "botanical": "Nursery selection",
         "description": "Upright sword-shaped leaves and recognisable iris falls and standards.",
         "feature": "Flowering Plants",

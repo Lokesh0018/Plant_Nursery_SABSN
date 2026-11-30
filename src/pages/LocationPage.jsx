@@ -146,7 +146,7 @@ export default function LocationPage({ locationKey }) {
           </figure>
         </section>
 
-        {/* 2. the plant collection, each linked to its filter on the catalogue */}
+        {/* 2. the plant collection, each linked to its category page */}
         <section className="lp-section" aria-labelledby="lp-plants-title">
           <div className="lp-head">
             <p className="lp-kicker">Plant collection</p>
@@ -160,7 +160,7 @@ export default function LocationPage({ locationKey }) {
               const Icon = CATEGORY_ICONS[slug] || Leaf;
               return (
                 <li key={slug}>
-                  <a className="lp-cat" href={`/plants/?category=${slug}`}>
+                  <a className="lp-cat" href={`/plants/${slug}/`}>
                     <span className="lp-cat-icon" aria-hidden="true"><Icon size={20} strokeWidth={1.9} /></span>
                     <span className="lp-cat-name">{cat.title}</span>
                     <span className="lp-cat-count">{cat.count} plants</span>

@@ -12,6 +12,8 @@ import VineDivider from '../components/shared/VineDivider';
 import AboutHero from '../components/about/AboutHero';
 import { useGsap } from '../lib/gsap';
 import { CERTIFICATIONS } from '../data/certifications';
+import { BUSINESS, MANAGING_PARTNER } from '../data/site';
+import { InstagramIcon, LinkedInIcon } from '../components/shared/SocialIcons';
 import './AboutPage.css';
 
 const Footer = lazy(() => import('../components/layout/Footer'));
@@ -414,6 +416,10 @@ export default function AboutPage() {
               <li><MapPin size={18} aria-hidden="true" /><span><a href="/plant-nursery-rajahmundry/">Jakkampudi Nagar, Kadiyam, East Godavari – 533125</a><br /><a href="/plant-nursery-visakhapatnam/">Madhurawada, Visakhapatnam – 530048</a></span></li>
               <li><Phone size={18} aria-hidden="true" /><span><a href="tel:+919849936169">98499 36169</a> / <a href="tel:+919490378689">94903 78689</a></span></li>
               <li><Mail size={18} aria-hidden="true" /><span><a href="mailto:sabsnnursery@gmail.com">sabsnnursery@gmail.com</a><br /><a href="mailto:sabsnursery@gmail.com">sabsnursery@gmail.com</a></span></li>
+              <li><LinkedInIcon size={18} /><span><a href={MANAGING_PARTNER.linkedin} target="_blank" rel="noopener noreferrer">{MANAGING_PARTNER.name} on LinkedIn</a></span></li>
+              {BUSINESS.social.filter((s) => s.key === 'instagram').map((s) => (
+                <li key={s.key}><InstagramIcon size={18} /><span><a href={s.url} target="_blank" rel="noopener noreferrer me">{s.handle} on Instagram</a></span></li>
+              ))}
             </ul>
             <div className="ap-actions">
               <a className="ap-btn ap-btn--light" href={WA_LINK} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" />Enquire on WhatsApp</a>

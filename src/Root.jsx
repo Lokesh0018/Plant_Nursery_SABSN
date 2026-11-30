@@ -1,4 +1,5 @@
 import React, { lazy, Suspense } from 'react';
+import { CATEGORY_PAGES } from './data/categoryPages';
 
 // Every page, the home page included, is its own chunk, so a visit to /plants/ or /contact/ never downloads
 // the home page's sections, styles or its GSAP-driven intro
@@ -10,6 +11,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage.jsx'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage.jsx'));
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx'));
 const LocationPage = lazy(() => import('./pages/LocationPage.jsx'));
+const CategoryPage = lazy(() => import('./pages/CategoryPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 
 // Pages, picked by path (canonical URLs end in a slash; the match ignores it). The two location pages are one
@@ -23,6 +25,8 @@ const PAGES = {
   '/contact': <ContactPage />,
   '/plant-nursery-rajahmundry': <LocationPage locationKey="kadiyam" />,
   '/plant-nursery-visakhapatnam': <LocationPage locationKey="visakhapatnam" />,
+  // the eight plant category landing pages, /plants/<slug>/ (src/data/categoryPages.js)
+  ...Object.fromEntries(CATEGORY_PAGES.map((c) => [`/plants/${c.slug}`, <CategoryPage key={c.slug} slug={c.slug} />])),
 };
 
 export default function Root() {

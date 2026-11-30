@@ -2,20 +2,22 @@
 // and breadcrumb label. Read by the pages (document.title) and by the build, which writes each page's own
 // index.html head, the sitemap and the structured data from it (vite.config.js). Plain data only.
 
+import { CATEGORY_PAGES, categoryPath } from './categoryPages.js';
+
 export const DEFAULT_OG_IMAGE = '/images/gallery/palms-1280.webp';
 
 export const ROUTES = [
   {
     path: '/',
-    title: 'SABSN – Sri Ayyappa Bala Sai Nursery | Kadiyam & Visakhapatnam',
-    description: 'Plant nurseries in Kadiyam near Rajahmundry and Madhurawada, Visakhapatnam: indoor, outdoor, flowering and fruit plants, landscaping, bulk orders and delivery.',
+    title: 'SABSN Plant Nursery | Kadiyam (Rajahmundry) & Visakhapatnam',
+    description: 'Indoor, outdoor, flowering, fruit and topiary plants at SABSN nurseries in Kadiyam near Rajahmundry and Madhurawada, Visakhapatnam. Bulk orders and landscaping.',
     ogImage: '/images/gallery/palms-1280.webp',
     priority: '1.0',
   },
   {
     path: '/plant-nursery-rajahmundry/',
-    title: 'Plant Nursery Near Rajahmundry | SABSN Kadiyam',
-    description: 'Explore indoor, outdoor, flowering, ornamental and fruit plants at SABSN Nursery in Kadiyam near Rajahmundry. Visit our nursery for plant sales, bulk orders, delivery and landscaping services.',
+    title: 'Plant Nursery in Kadiyam Near Rajahmundry | SABSN',
+    description: 'Indoor, outdoor, flowering, ornamental and fruit plants at SABSN Nursery, Kadiyam near Rajahmundry. Visit for plant sales, bulk orders, delivery and landscaping.',
     ogImage: '/images/about/rajahmundry-nursery.webp',
     breadcrumb: 'Plant Nursery Near Rajahmundry',
     location: 'kadiyam',
@@ -23,8 +25,8 @@ export const ROUTES = [
   },
   {
     path: '/plant-nursery-visakhapatnam/',
-    title: 'Plant Nursery in Visakhapatnam | SABSN',
-    description: 'Discover indoor, outdoor, flowering, ornamental and fruit plants at SABSN Plant Nursery in Madhurawada, Visakhapatnam. Explore plant sales, landscaping, bulk orders and delivery.',
+    title: 'Plant Nursery in Madhurawada, Visakhapatnam | SABSN',
+    description: 'Indoor, outdoor, flowering, ornamental and fruit plants at SABSN Nursery in Madhurawada, Visakhapatnam. Plant sales, landscaping, bulk orders and delivery.',
     ogImage: '/images/about/visakhapatnam-nursery.webp',
     breadcrumb: 'Plant Nursery in Visakhapatnam',
     location: 'visakhapatnam',
@@ -47,7 +49,7 @@ export const ROUTES = [
   },
   {
     path: '/services/',
-    title: 'Landscaping & Plant Services | SABSN – Sri Ayyappa Bala Sai Nursery',
+    title: 'Landscaping & Plant Services | SABSN Nursery',
     description: 'Landscaping, plant supply and installation, garden establishment and maintenance from SABSN for residential, commercial and institutional spaces.',
     ogImage: '/images/gallery/airport-1280.webp',
     breadcrumb: 'Services',
@@ -85,6 +87,17 @@ export const ROUTES = [
     breadcrumb: 'Contact',
     priority: '0.7',
   },
+  // the eight plant category landing pages (copy in categoryPages.js, plants from plantCatalogue.json)
+  ...CATEGORY_PAGES.map((c) => ({
+    path: categoryPath(c.slug),
+    title: c.title,
+    description: c.description,
+    ogImage: '/images/gallery/palms-1280.webp',
+    breadcrumb: c.h1,
+    parent: '/plants/',
+    category: c.slug,
+    priority: '0.8',
+  })),
 ];
 
 export const ROUTE_BY_PATH = Object.fromEntries(ROUTES.map((r) => [r.path, r]));

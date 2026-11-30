@@ -23,12 +23,13 @@ const NAV_ITEMS = [
   { label: 'Gallery', key: 'gallery', href: '/gallery/' },
 ];
 
-export default function Navbar({ page = 'home' }) {
+// `section`: the nav item to light up when the page is not itself a nav item (a plant category page lights Plants)
+export default function Navbar({ page = 'home', section }) {
   const [isScrolled, setIsScrolled] = useState(false);
   // One theme throughout: forest glass with cream text, matching the hero, scrollbar and WhatsApp button (see Navbar.css)
 
   // on the home page the active item follows the scroll; other pages light up their own item
-  const [activeSection, setActiveSection] = useState(page === 'home' ? 'home' : page);
+  const [activeSection, setActiveSection] = useState(page === 'home' ? 'home' : section || page);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const navRef = React.useRef(null);
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0, opacity: 0 });

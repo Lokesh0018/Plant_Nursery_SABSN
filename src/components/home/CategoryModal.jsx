@@ -4,7 +4,14 @@ import { createPortal } from 'react-dom';
 import { X, Sun, Sprout, Ruler, MapPin, Weight, MessageCircle, ArrowRight, ArrowLeft, Check, Leaf } from 'lucide-react';
 import { plantCategoryDetails, potCategoryDetails } from '../../data/categoryDetails';
 import { atlasCell } from '../../data/categories';
+import { CATEGORY_PAGES, categoryPath } from '../../data/categoryPages';
 import './CategoryModal.css';
+
+// a plant category's own landing page (its title is the page's H1), or the full catalogue if it has none
+const plantPageHref = (title) => {
+  const page = CATEGORY_PAGES.find((c) => c.h1 === title);
+  return page ? categoryPath(page.slug) : '/plants/';
+};
 
 const WA_NUMBER = '919849936169';
 const wa = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -128,7 +135,7 @@ export default function CategoryModal({ kind, categories, index, onIndex, onClos
             {/* phones: the browse link sits at the end of the text, keeping the sticky bar to one row */}
             {pots
               ? <a className="cm-browse-inline" href={`/pots/?category=${potCatalogue.find(g => g.title === category.title)?.slug || 'all'}`}>Browse this category <ArrowRight size={16} aria-hidden="true" /></a>
-              : <a className="cm-browse-inline" href="/plants/">Browse all plants <ArrowRight size={16} aria-hidden="true" /></a>}
+              : <a className="cm-browse-inline" href={plantPageHref(category.title)}>Browse this category <ArrowRight size={16} aria-hidden="true" /></a>}
           </div>
 
           <div className="cm-foot">
@@ -139,7 +146,7 @@ export default function CategoryModal({ kind, categories, index, onIndex, onClos
               </a>
               {pots
                 ? <a className="cm-btn cm-btn--ghost" href={`/pots/?category=${potCatalogue.find(g => g.title === category.title)?.slug || 'all'}`}>Browse this category <ArrowRight size={17} aria-hidden="true" /></a>
-                : <a className="cm-btn cm-btn--ghost" href="/plants/">Browse all plants <ArrowRight size={17} aria-hidden="true" /></a>}
+                : <a className="cm-btn cm-btn--ghost" href={plantPageHref(category.title)}>Browse this category <ArrowRight size={17} aria-hidden="true" /></a>}
             </div>
             <nav className="cm-nav" aria-label={`${pots ? 'Pot' : 'Plant'} categories`}>
               <button type="button" onClick={() => go(-1)} aria-label={`Previous: ${categories[(index - 1 + total) % total].title}`}><ArrowLeft size={17} aria-hidden="true" /></button>

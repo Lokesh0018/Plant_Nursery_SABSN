@@ -11,6 +11,7 @@ import CATALOGUE_INDEX from 'virtual:plant-index';
 import { HEART_LIGHTS_VIEW, HEART_LIGHTS_MAX, HEART_LIGHTS_LEFT, HEART_LIGHTS_RIGHT } from '../data/heartStandLights';
 import './PlantsPage.css';
 import { routeFor } from '../data/routes';
+import { CATEGORY_PAGE_BY_SLUG, categoryPath } from '../data/categoryPages';
 
 const Footer = lazy(() => import('../components/layout/Footer'));
 // the full catalogue is its own chunk: start fetching it as soon as this page's code runs, in parallel with the
@@ -269,7 +270,7 @@ export default function PlantsPage() {
         <Fragment key={g.slug}>
           {/* in the progressive "All plants" view, a vine divider separates each loaded category */}
           {progressive && i > 0 && <VineDivider variant="ramp" id={`plants-${g.slug}`} from="#F7F3EA" to="#F7F3EA" />}
-          <IndoorPlants icon={CATEGORY_ICONS[g.slug] || Leaf} items={g.items} category={g.title} slug={g.slug} title={g.title} subtitle="Explore the collection and enquire about your favourites." query={query} />
+          <IndoorPlants icon={CATEGORY_ICONS[g.slug] || Leaf} items={g.items} category={g.title} slug={g.slug} title={g.title} subtitle="Explore the collection and enquire about your favourites." query={query} pageHref={CATEGORY_PAGE_BY_SLUG[g.slug] ? categoryPath(g.slug) : undefined} />
         </Fragment>
       ))}
       {nextGroup && (

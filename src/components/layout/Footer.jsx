@@ -6,7 +6,10 @@ import Meadow from './Meadow';
 import VineDivider from '../shared/VineDivider';
 import useOffscreenPause from '../../hooks/useOffscreenPause';
 import { LOCATIONS, formatAddress } from '../../data/locations';
-import { BUSINESS } from '../../data/site';
+import { BUSINESS, MANAGING_PARTNER } from '../../data/site';
+import { InstagramIcon, LinkedInIcon } from '../shared/SocialIcons';
+
+const SOCIAL_ICONS = { instagram: InstagramIcon };
 import { subscribeScroll } from '../../lib/scrollStore';
 import './Footer.css';
 
@@ -196,6 +199,17 @@ export default function Footer() {
             </a>
             <a href="mailto:sabsnursery@gmail.com" className="social-link">
               <Mail size={14} /> sabsnursery@gmail.com
+            </a>
+            {BUSINESS.social.map((s) => {
+              const Icon = SOCIAL_ICONS[s.key];
+              return (
+                <a key={s.key} href={s.url} target="_blank" rel="noopener noreferrer me" className="social-link" aria-label={`${s.label} ${s.handle}`}>
+                  {Icon && <Icon />} {s.label}
+                </a>
+              );
+            })}
+            <a href={MANAGING_PARTNER.linkedin} target="_blank" rel="noopener noreferrer" className="social-link" aria-label={`${MANAGING_PARTNER.name} on LinkedIn`}>
+              <LinkedInIcon /> LinkedIn
             </a>
           </div>
 
