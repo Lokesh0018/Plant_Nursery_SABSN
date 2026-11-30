@@ -440,6 +440,8 @@
 .footer-legal { display: flex; flex-direction: column; gap: 0.35rem; }
 .footer-legal p { margin: 0; }
 .footer-credit { font-size: 0.78rem; color: rgba(237, 242, 227, 0.62); }
+.footer-views { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: rgba(237, 242, 227, 0.62); }
+.footer-views svg { color: #c9d98a; }
 .footer-credit a {
   display: inline-flex; align-items: center; gap: 0.2rem; color: #c9d98a; font-weight: 600; text-decoration: none;
   border-bottom: 1px solid rgba(201, 217, 138, 0.35); transition: color 0.2s ease, border-color 0.2s ease;

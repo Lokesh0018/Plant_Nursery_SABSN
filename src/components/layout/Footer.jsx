@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { MapPin, Phone, Mail, MessageCircle, Clock, ArrowUpRight } from 'lucide-react';
 import FallingLeaves from '../shared/FallingLeaves';
 import FooterStamp from './FooterStamp';
+import ViewCounter from './ViewCounter';
 import Meadow from './Meadow';
 import VineDivider from '../shared/VineDivider';
 import useOffscreenPause from '../../hooks/useOffscreenPause';
@@ -183,6 +184,7 @@ export default function Footer() {
                 SHM Technologies<ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
               </a>
             </p>
+            <ViewCounter />
           </div>
 
           <div className="footer-socials">
