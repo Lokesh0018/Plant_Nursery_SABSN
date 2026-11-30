@@ -42,7 +42,7 @@ export default function Contact() {
             help you choose.
           </p>
           <ul className="contact-perks contact-reveal">
-            <li><Clock size={14} aria-hidden="true" /> Open daily, 7 am – 6 pm</li>
+            <li><Clock size={14} aria-hidden="true" /> Open daily, 8 am – 8 pm</li>
             <li><MapPin size={14} aria-hidden="true" /> Kadiyam &amp; Visakhapatnam</li>
             <li><MessageCircle size={14} aria-hidden="true" /> Quickest reply on WhatsApp</li>
           </ul>
@@ -63,7 +63,7 @@ export default function Contact() {
               </a>
             </div>
           </div>
-          <p className="contact-form-note">+91 98499 36169 · +91 94903 78689 · sabsnnursery@gmail.com · sabsnursery@gmail.com</p>
+          <p className="contact-form-note">+91 98499 36169 · +91 94903 78689 · sabsnnursery@gmail.com</p>
         </div>
 
       </div>

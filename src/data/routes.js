@@ -9,7 +9,7 @@ export const DEFAULT_OG_IMAGE = '/images/gallery/palms-1280.webp';
 export const ROUTES = [
   {
     path: '/',
-    title: 'SABSN Plant Nursery | Kadiyam (Rajahmundry) & Visakhapatnam',
+    title: 'Sri Ayyappa Bala Sai Nursery (SABSN) | Plant Nursery',
     description: 'Indoor, outdoor, flowering, fruit and topiary plants at SABSN nurseries in Kadiyam near Rajahmundry and Madhurawada, Visakhapatnam. Bulk orders and landscaping.',
     ogImage: '/images/gallery/palms-1280.webp',
     priority: '1.0',

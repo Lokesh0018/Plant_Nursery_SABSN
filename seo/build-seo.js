@@ -71,10 +71,11 @@ function organization() {
     '@type': 'Organization',
     '@id': ORG_ID,
     name: BUSINESS.name,
-    alternateName: BUSINESS.shortName,
+    alternateName: [BUSINESS.shortName, 'SABSN Plant Nursery'],
     url: abs('/'),
     logo: abs(BUSINESS.logo),
-    description: 'Plant nursery and landscape partner headquartered in Madhurawada, Visakhapatnam, with a second nursery in Kadiyam near Rajahmundry, Andhra Pradesh.',
+    image: abs(BUSINESS.logo),
+    description: 'Plant nursery providing indoor, outdoor, flowering and ornamental plants, avenue trees, fruit plants, native trees and landscaping services, with nurseries in Kadiyam near Rajahmundry and Madhurawada, Visakhapatnam, Andhra Pradesh.',
     email: BUSINESS.email,
     telephone: BUSINESS.phones[0].tel,
     contactPoint: BUSINESS.phones.map((p) => ({ '@type': 'ContactPoint', telephone: p.tel, contactType: 'customer service', areaServed: 'IN' })),
@@ -106,9 +107,29 @@ function website() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: abs('/'),
-    name: BUSINESS.fullName,
+    // Google picks the site name shown in results from these (https://developers.google.com/search/docs/appearance/site-names)
+    name: BUSINESS.name,
+    alternateName: [BUSINESS.shortName, 'SABSN Plant Nursery'],
     inLanguage: 'en-IN',
     publisher: { '@id': ORG_ID },
+  };
+}
+
+/** The page itself, tied to the site, the business and its breadcrumb (pages that are not a CollectionPage) */
+function webPage(route, { breadcrumb = true } = {}) {
+  const url = abs(route.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': route.path === '/about/' ? 'AboutPage' : route.path === '/contact/' ? 'ContactPage' : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: route.title,
+    description: route.description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': route.location ? businessId(LOCATION_BY_KEY[route.location]) : ORG_ID },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(route.ogImage || DEFAULT_OG_IMAGE) },
+    ...(breadcrumb && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
   };
 }
 
@@ -164,10 +185,10 @@ function collectionPage(route, items) {
 /** JSON-LD objects for one route */
 export function structuredData(route) {
   const url = abs(route.path);
-  if (route.path === '/') return [organization(), website(), faqPage(FAQS, url)];
+  if (route.path === '/') return [organization(), website(), webPage(route, { breadcrumb: false }), faqPage(FAQS, url)];
   if (route.location) {
     const loc = LOCATION_BY_KEY[route.location];
-    return [localBusiness(loc), breadcrumbs(route), faqPage(LOCATION_CONTENT[route.location].faqs, url)];
+    return [localBusiness(loc), webPage(route), breadcrumbs(route), faqPage(LOCATION_CONTENT[route.location].faqs, url)];
   }
   if (route.category) {
     const page = CATEGORY_PAGE_BY_SLUG[route.category];
@@ -177,8 +198,8 @@ export function structuredData(route) {
   if (route.path === '/plants/') {
     return [collectionPage(route, CATEGORY_PAGES.map((c) => ({ name: c.h1, url: abs(categoryPath(c.slug)) }))), breadcrumbs(route)];
   }
-  if (route.path === '/about/') return [managingPartner(), breadcrumbs(route)];
-  return [breadcrumbs(route)];
+  if (route.path === '/about/') return [webPage(route), managingPartner(), breadcrumbs(route)];
+  return [webPage(route), breadcrumbs(route)];
 }
 
 /* ---------------------------------------------------------------- <head> */
@@ -193,7 +214,7 @@ export function headBlock(route, { noindex = false } = {}) {
     noindex ? '<meta name="robots" content="noindex, follow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />',
     ...(noindex ? [] : [`<link rel="canonical" href="${url}" />`]),
     '<meta property="og:type" content="website" />',
-    `<meta property="og:site_name" content="${esc(BUSINESS.fullName)}" />`,
+    `<meta property="og:site_name" content="${esc(BUSINESS.name)}" />`,
     '<meta property="og:locale" content="en_IN" />',
     `<meta property="og:title" content="${esc(route.title)}" />`,
     `<meta property="og:description" content="${esc(route.description)}" />`,
@@ -232,8 +253,9 @@ const socialLine = () => `<p>${BUSINESS.social.map((s) => ext(s.url, `${s.label}
 const shellFooter = () => `<footer><h2>${esc(BUSINESS.fullName)}</h2>${locationList()}${contactLine()}${socialLine()}<p>${esc(BUSINESS.hoursText)}.</p></footer>`;
 
 function homeBody() {
-  return `<h1>Where Nature Finds Its Beauty.</h1>`
-    + `<p>${esc(BUSINESS.fullName)}: growing beautiful flowers, healthy fruit plants, and nature’s finest greenery with care.</p>`
+  // the hero's own order: the brand line, then the H1 and its description
+  return `<p>${esc(BUSINESS.fullName)}</p><h1>Where Nature Finds Its Beauty.</h1>`
+    + `<p>Growing beautiful flowers, healthy fruit plants, and nature’s finest greenery with care.</p>`
     + `<p>A plant nursery and landscape partner headquartered in Madhurawada, Visakhapatnam, with a second nursery in Kadiyam, near Rajahmundry, Andhra Pradesh.</p>`
     + `<h2>Plant categories</h2>${categoryLinks()}<p>${a('/plants/', 'Browse the full plant catalogue')}</p>`
     + `<h2>Services</h2>${ul(SERVICE_TEXT.map((s) => `<strong>${esc(s.title)}</strong>: ${esc(s.text)}`))}<p>${a('/services/', 'All services')}</p>`

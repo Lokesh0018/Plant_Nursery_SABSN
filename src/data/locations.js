@@ -3,6 +3,14 @@
 // Plain data only (the build imports this file). Anything not yet supplied by the owner stays `null` and is
 // left out of the pages and the structured data rather than guessed.
 
+// both nurseries are open daily, 8 am to 8 pm (confirmed by the owner, 30 Nov 2026)
+const DAILY_8_TO_8 = [{
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+  opens: '08:00',
+  closes: '20:00',
+}];
+
 export const LOCATIONS = [
   {
     key: 'kadiyam',
@@ -22,8 +30,8 @@ export const LOCATIONS = [
     // no verified pin has been supplied for this branch: maps and directions search the full address instead
     coordinates: null,
     mapsQuery: 'Sri Ayyappa Bala Sai Nursery, Jakkampudi Nagar, Kadiyam, East Godavari, Andhra Pradesh 533125',
-    telephone: null,                    // branch-specific number: awaiting owner confirmation
-    openingHours: null,                 // branch-specific hours: awaiting owner confirmation
+    telephone: '+919849936169',         // the main nursery line, confirmed by the owner for this branch too
+    openingHours: DAILY_8_TO_8,
     // real photographs of this branch only (the first leads the branch card and the home-page card)
     photos: [
       { src: '/images/about/rajahmundry-nursery.webp', srcSet: '/images/about/rajahmundry-nursery-800.webp 800w, /images/about/rajahmundry-nursery.webp 1200w', width: 1200, height: 673,
@@ -56,7 +64,7 @@ export const LOCATIONS = [
     referenceMapUrl: 'https://www.google.com/maps/place/17%C2%B048%2758.0%22N+83%C2%B021%2718.9%22E/@17.8163184,83.3552226,63a,75y,181.41h,104.82t/data=!3m7!1e0',
     mapsQuery: null,
     telephone: '+919849936169',         // main nursery contact line
-    openingHours: null,
+    openingHours: DAILY_8_TO_8,
     // real photographs of this branch only (the first leads the branch card and the home-page card)
     photos: [
       { src: '/images/about/visakhapatnam-nursery.webp', srcSet: '/images/about/visakhapatnam-nursery-800.webp 800w, /images/about/visakhapatnam-nursery.webp 1600w', width: 1600, height: 900,

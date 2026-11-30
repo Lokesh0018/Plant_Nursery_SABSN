@@ -17,7 +17,6 @@ const Footer = lazy(() => import('../components/layout/Footer'));
 // the nursery's details, as given on the About page and in the footer
 const PHONE_1 = BUSINESS.phones[0];
 const EMAIL = 'sabsnnursery@gmail.com';
-const EMAIL_2 = 'sabsnursery@gmail.com';
 const WA_NUMBER = '919849936169';
 const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello SABSN, I would like to know more about your plants and services.')}`;
 
@@ -158,13 +157,13 @@ export default function ContactPage() {
             </ul>
 
             <footer className="cp-panel-hours">
-              <p><Clock size={14} strokeWidth={2.2} aria-hidden="true" /><span>Open daily, 7 am – 6 pm</span><b>{open.label}</b></p>
-              {/* 6 am to 8 pm; the open window is lit and the marker shows the time now */}
+              <p><Clock size={14} strokeWidth={2.2} aria-hidden="true" /><span>{BUSINESS.hoursText}</span><b>{open.label}</b></p>
+              {/* 6 am to 10 pm; the open window (8 am – 8 pm) is lit and the marker shows the time now */}
               <div className="cp-hours-track" aria-hidden="true">
                 <span className="cp-hours-window" />
                 {open.mark !== null && <span className="cp-hours-now" style={{ left: `${open.mark}%` }} />}
               </div>
-              <div className="cp-hours-scale" aria-hidden="true"><span>6 am</span><span>Noon</span><span>8 pm</span></div>
+              <div className="cp-hours-scale" aria-hidden="true"><span>6 am</span><span>2 pm</span><span>10 pm</span></div>
             </footer>
           </section>
         </div>
@@ -197,7 +196,6 @@ export default function ContactPage() {
               <h3>Email</h3>
               <p>For project briefs, plant lists and quotations.</p>
               <a className="cp-card-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <a className="cp-card-mail" href={`mailto:${EMAIL_2}`}>{EMAIL_2}</a>
             </li>
             <li className="cp-card">
               <span className="cp-card-icon" aria-hidden="true"><MapPin size={20} strokeWidth={2} /></span>
@@ -282,7 +280,7 @@ export default function ContactPage() {
             <p className="cp-kicker cp-kicker--light">Visit the nursery</p>
             <h2 id="cp-visit-title">Come and <em>walk the beds.</em></h2>
             <dl className="cp-facts">
-              <div><dt><Clock size={16} aria-hidden="true" />Hours</dt><dd>Open daily, 7 am – 6 pm</dd></div>
+              <div><dt><Clock size={16} aria-hidden="true" />Hours</dt><dd>{BUSINESS.hoursText}</dd></div>
               {LOCATIONS.map((loc) => (
                 <div key={loc.key}>
                   <dt><MapPin size={16} aria-hidden="true" />{loc.locality}</dt>

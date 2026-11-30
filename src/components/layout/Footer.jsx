@@ -123,7 +123,7 @@ export default function Footer() {
               Sri Ayyappa Bala Sai Nursery — indoor, outdoor and ornamental plants, landscaping, planting and garden maintenance. Green Plants · Healthy Life · Happy Life.
             </p>
             <ul className="footer-meta">
-              <li className="footer-hours"><Clock size={14} aria-hidden="true" /> Open daily, 7 am to 6 pm</li>
+              <li className="footer-hours"><Clock size={14} aria-hidden="true" /> {BUSINESS.hoursText}</li>
             </ul>
           </div>
 
@@ -196,9 +196,6 @@ export default function Footer() {
             ))}
             <a href="mailto:sabsnnursery@gmail.com" className="social-link">
               <Mail size={14} /> sabsnnursery@gmail.com
-            </a>
-            <a href="mailto:sabsnursery@gmail.com" className="social-link">
-              <Mail size={14} /> sabsnursery@gmail.com
             </a>
             {BUSINESS.social.map((s) => {
               const Icon = SOCIAL_ICONS[s.key];

@@ -327,8 +327,8 @@
 .cp-panel-hours p svg { color: var(--cp-leaf); }
 .cp-panel-hours p b { margin-left: auto; font-size: 0.74rem; font-weight: 700; color: var(--cp-leaf); }
 .cp-hours-track { position: relative; height: 8px; border-radius: 999px; background: rgba(22, 54, 36, 0.1); }
-/* 6 am to 8 pm; the open window (7 am to 6 pm) runs from 1/14 to 12/14 of the way along */
-.cp-hours-window { position: absolute; top: 0; bottom: 0; left: calc(100% / 14); right: calc(100% * 2 / 14); border-radius: 999px; background: linear-gradient(90deg, #9fc06a, var(--cp-leaf)); }
+/* 6 am to 10 pm; the open window (8 am to 8 pm) runs from 2/16 to 14/16 of the way along */
+.cp-hours-window { position: absolute; top: 0; bottom: 0; left: calc(100% * 2 / 16); right: calc(100% * 2 / 16); border-radius: 999px; background: linear-gradient(90deg, #9fc06a, var(--cp-leaf)); }
 .cp-hours-now { position: absolute; top: 50%; width: 14px; height: 14px; translate: -50% -50%; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--cp-forest), 0 3px 8px rgba(22, 54, 36, 0.3); }
 .cp-hours-scale { display: flex; justify-content: space-between; margin-top: 0.45rem; font-size: 0.66rem; font-weight: 600; color: #656f66; }
 

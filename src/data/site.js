@@ -13,12 +13,13 @@ export const BUSINESS = {
     { label: '+91 94903 78689', tel: '+919490378689' },
   ],
   whatsapp: '919849936169',
+  // the one monitored address (confirmed by the owner, 30 Nov 2026)
   email: 'sabsnnursery@gmail.com',
-  emails: ['sabsnnursery@gmail.com', 'sabsnursery@gmail.com'],
+  emails: ['sabsnnursery@gmail.com'],
   logo: '/images/brand/logo-256.webp',
-  // hours as stated on the site today ("Open daily, 7 am – 6 pm"). Not yet confirmed per branch, so the
-  // structured data leaves them out until the owner confirms them (see LOCATIONS[].openingHours).
-  hoursText: 'Open daily, 7 am – 6 pm',
+  // both nurseries, confirmed by the owner (30 Nov 2026). Also in LOCATIONS[].openingHours (structured data) and
+  // src/hooks/useOpenStatus.js (the "open now" badges): change all three together.
+  hoursText: 'Open daily, 8 am – 8 pm',
   // the business's own social profiles (supplied by the owner). Shown in the footer and listed as `sameAs` on the
   // Organization in the structured data, so search engines can tie the profiles to this site.
   social: [

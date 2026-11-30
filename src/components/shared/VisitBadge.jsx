@@ -22,7 +22,7 @@ export default function VisitBadge({ place = 'Kadiyam & Visakhapatnam' }) {
 
       <span className="visit-badge-item">
         <span className="visit-badge-icon" aria-hidden="true"><Clock size={13} strokeWidth={2.2} /></span>
-        <span>Daily, <time dateTime="07:00">7 am</time> – <time dateTime="18:00">6 pm</time></span>
+        <span>Daily, <time dateTime="08:00">8 am</time> – <time dateTime="20:00">8 pm</time></span>
       </span>
 
       <span className="visit-badge-item">
