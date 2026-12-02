@@ -45,7 +45,7 @@ See `GOOGLE_SEARCH_CONSOLE_ACTIONS.md`.
 
 ## Off-site (owner)
 
-- Put `https://sabsn.com` in the Instagram bio (`@_sabsn_nurseries_kadiyam`), and on LinkedIn, Facebook and WhatsApp Business.
+- Put `https://sabsn.com` in the Instagram bio (`@sabsn_plants`), and on LinkedIn, Facebook and WhatsApp Business.
 - List the nursery, with the same name, address and phone, on reputable directories (Justdial, IndiaMART, Sulekha).
 
 ## Cannot be guaranteed by code

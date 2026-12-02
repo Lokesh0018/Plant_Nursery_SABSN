@@ -23,7 +23,7 @@ export const BUSINESS = {
   // the business's own social profiles (supplied by the owner). Shown in the footer and listed as `sameAs` on the
   // Organization in the structured data, so search engines can tie the profiles to this site.
   social: [
-    { key: 'instagram', label: 'Instagram', handle: '@_sabsn_nurseries_kadiyam', url: 'https://www.instagram.com/_sabsn_nurseries_kadiyam/' },
+    { key: 'instagram', label: 'Instagram', handle: '@sabsn_plants', url: 'https://www.instagram.com/sabsn_plants/' },
   ],
 };
 

@@ -30,8 +30,20 @@ AddType image/avif .avif
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
-  Header set X-Content-Type-Options "nosniff"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # --- Security headers ("always" so error pages such as the 404 carry them too) ---
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # HTTPS only for a year, on every subdomain (www and the apex both serve valid HTTPS).
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # clickjacking: no other site may frame these pages (X-Frame-Options for old browsers, frame-ancestors for new)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # browser features the site never uses are switched off for it and for any frame it embeds
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  # Content-Security-Policy. Inline scripts run only by exact SHA-256 hash: the build (csp-hashes plugin in
+  # vite.config.js) fills in __CSP_SCRIPT_HASHES__ from the built pages, so a changed inline script cannot break.
+  # Third parties: GoatCounter (gc.zgo.at, sabsn.goatcounter.com), GA4 if VITE_GA4_ID is set, Google Maps embeds.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' __CSP_SCRIPT_HASHES__ https://gc.zgo.at https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://sabsn.goatcounter.com https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://sabsn.goatcounter.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://maps.google.com https://www.google.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 </IfModule>
 
 # --- Pages and errors ---

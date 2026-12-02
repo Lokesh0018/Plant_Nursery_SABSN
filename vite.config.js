@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
 import { ROUTES, headBlock, pageShell, SHELL_STYLE, sitemapXml } from './seo/build-seo.js'
@@ -91,9 +92,53 @@ function seoPages() {
   }
 }
 
+// Content-Security-Policy hashes. The CSP in public/.htaccess and public/_headers allows inline scripts only by
+// SHA-256 hash, written as __CSP_SCRIPT_HASHES__. After the pages are built, every executable inline <script> in
+// every built HTML file is hashed and the placeholder replaced, so editing an inline script can never leave a
+// stale hash behind. JSON-LD (<script type="application/ld+json">) is data, not script, and CSP ignores it.
+const CSP_PLACEHOLDER = '__CSP_SCRIPT_HASHES__'
+function htmlFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = join(dir, e.name)
+    if (e.isDirectory()) return htmlFiles(p)
+    return e.name.endsWith('.html') ? [p] : []
+  })
+}
+function cspHashes() {
+  let outDir = 'dist'
+  return {
+    name: 'csp-hashes',
+    enforce: 'post',
+    configResolved(config) { outDir = config.build.outDir },
+    closeBundle: {
+      order: 'post',
+      handler() {
+        if (!existsSync(join(outDir, 'index.html'))) return // not a client build
+        const hashes = new Set()
+        for (const file of htmlFiles(outDir)) {
+          for (const [, attrs, body] of readFileSync(file, 'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+            if (/\bsrc\s*=/i.test(attrs)) continue
+            const type = /\btype\s*=\s*["']?([^"'\s>]+)/i.exec(attrs)?.[1]?.toLowerCase()
+            if (type && !['module', 'text/javascript', 'application/javascript'].includes(type)) continue
+            hashes.add(`'sha256-${createHash('sha256').update(body, 'utf8').digest('base64')}'`)
+          }
+        }
+        const value = [...hashes].sort().join(' ')
+        for (const name of ['.htaccess', '_headers']) {
+          const file = join(outDir, name)
+          if (!existsSync(file)) continue
+          const text = readFileSync(file, 'utf8')
+          if (!text.includes(CSP_PLACEHOLDER)) throw new Error(`csp-hashes: ${CSP_PLACEHOLDER} missing from ${name}`)
+          writeFileSync(file, text.split(CSP_PLACEHOLDER).join(value))
+        }
+      },
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), slimPlantCatalogue(), plantIndex(), seoPages()],
+  plugins: [react(), slimPlantCatalogue(), plantIndex(), seoPages(), cspHashes()],
   build: {
     target: 'es2020', // no legacy transforms; every supported browser handles this natively
     rollupOptions: {

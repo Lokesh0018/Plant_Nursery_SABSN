@@ -61,7 +61,7 @@ hydrate safely would mean rewriting most components.
 - **Titles and descriptions:** home → `SABSN Plant Nursery | Kadiyam (Rajahmundry) & Visakhapatnam`. Branch pages →
   `Plant Nursery in Kadiyam Near Rajahmundry | SABSN` and `Plant Nursery in Madhurawada, Visakhapatnam | SABSN`.
   Every title is 46–63 characters and every description 135–161.
-- **Social profiles:** Instagram `@_sabsn_nurseries_kadiyam` is in the footer, on the About page and as
+- **Social profiles:** Instagram `@sabsn_plants` is in the footer, on the About page and as
   `Organization.sameAs`. Uppada Kumara Swamy's LinkedIn is in the footer, on the About page and in `Person.sameAs`
   (Person: Managing Partner, `worksFor` the Organization).
 - **Search Console:** the verification meta tag is on every page.
